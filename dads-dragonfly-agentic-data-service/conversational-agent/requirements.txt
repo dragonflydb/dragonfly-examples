@@ -1,0 +1,24 @@
+# === LangChain & Orchestration ===
+langchain
+langchain-openai
+langgraph
+
+# === MCP Integration & SDK ===
+langchain-mcp-adapters
+fastmcp==3.4.8  # pinned, not >=: fastmcp 4.x requires mcp 2.x, which the constraint below forbids.
+                # 3.4.8 is the latest 3.4.x patch -- same mcp<2.0,>=1.24.0 requirement as 3.4.4,
+                # verified against PyPI's fastmcp-slim metadata before bumping.
+mcp>=1.0.0,<2.0.0
+
+# === Persistence & Database Backends ===
+langgraph-checkpoint-redis==0.5.1
+redisvl==0.25.0  # pinned: newer redisvl rejects the async client that AsyncRedisStore passes to SearchIndex
+sqlglot>=30.17.0
+dragonfly-py-sql @ git+https://github.com/owentechnologist/dragonfly-py-sql@0e514990902be226a5b9cc3bf88598119465ed2e
+
+# === Embeddings & Local ML ===
+sentence-transformers
+
+# === Web Framework / App Server ===
+bottle
+

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.log
+.DS_Store
+mcp/.venv/
+mcp/uv.lock
+conversational-agent/venv/
+.claude/
+conversational-agent/care-and-feeding.pdf
+dragonflyris-what-and-where.pdf
+why-dragonfly.pdf
+owennotes.txt
