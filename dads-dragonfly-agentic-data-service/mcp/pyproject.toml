@@ -1,0 +1,32 @@
+[project]
+name = "dfly-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Owen Taylor", email = "48262631+owentechnologist@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dragonfly-py-sql @ git+https://github.com/owentechnologist/dragonfly-py-sql@0e514990902be226a5b9cc3bf88598119465ed2e",
+    "fastmcp>=3.4.4",
+    "pydantic-settings>=2.14.2",
+    "redis<8.0",
+    "redisvl>=0.26.0",
+    "sentence-transformers",
+    "sqlglot>=30.17.0",
+]
+
+[project.optional-dependencies]
+examples = [
+    "langgraph>=0.2",
+    "langchain-mcp-adapters>=0.1",
+]
+
+[project.scripts]
+dfly-mcp = "dfly_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12.0"]
+build-backend = "uv_build"
