@@ -142,9 +142,9 @@ Reach for guided when you already know the table you want, or you want the query
 
 ---
 
-## 7. Inbound MCP server — let an AI agent use DragonFlyris as a tool
+## 7. Inbound MCP server — let an AI agent use DADS as a tool
 
-**What it is.** Same idea as #4, but for another AI agent instead of a script: Claude Code, Claude Desktop, or anything else that speaks MCP can connect to DragonFlyris directly and use it, the same way those tools already let you plug in other MCP servers. This is a brand-new, separate server (`inbound_mcp.py`), not the same one the agent itself uses internally to query Dragonfly.
+**What it is.** Same idea as #4, but for another AI agent instead of a script: Claude Code, Claude Desktop, or anything else that speaks MCP can connect to DADS directly and use it, the same way those tools already let you plug in other MCP servers. This is a brand-new, separate server (`inbound_mcp.py`), not the same one the agent itself uses internally to query Dragonfly.
 
 **How it behaves.** It authenticates once at startup with an API key (same keys as #4) and then exposes tools for the rest of that connection's life: `ask` (a real conversation, freestyle), `ask_guided` and `describe_table` (the pinned-down workflow from #6), `search_knowledge`, `list_datasets`, `list_decisions` (librarian accounts only). One thing it does *not* do: it doesn't run memory extraction, so nothing asked through it gets mined into your long-term memory the way a browser or API conversation does. It's read/consult access, not a third place your facts get written from.
 
@@ -153,7 +153,7 @@ Reach for guided when you already know the table you want, or you want the query
 ```json
 {
   "mcpServers": {
-    "dragonflyris": {
+    "dads": {
       "command": "/path/to/conversational-agent/venv/bin/python",
       "args": ["inbound_mcp.py", "-U", "redis://localhost:6379"],
       "env": {
@@ -165,7 +165,7 @@ Reach for guided when you already know the table you want, or you want the query
 }
 ```
 
-Once connected, the other agent can just ask it things: *"use dragonflyris to check what's in idx_zoo_revenue"* calls `list_datasets` or `ask` under the hood and gets back a real answer grounded in this app's actual memory and knowledge base, not a guess.
+Once connected, the other agent can just ask it things: *"use dads to check what's in idx_zoo_revenue"* calls `list_datasets` or `ask` under the hood and gets back a real answer grounded in this app's actual memory and knowledge base, not a guess.
 
 ---
 

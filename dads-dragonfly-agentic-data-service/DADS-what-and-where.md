@@ -1,6 +1,6 @@
-# DragonFlyris — what it is, and where to find everything
+# DADS — what it is, and where to find everything
 
-**DragonFlyris** is the nickname for this repo: a context-management framework for LLM agents
+**DADS** (Dragonfly Agentic Data Service) is the nickname for this repo: a context-management framework for LLM agents
 built on top of DragonflyDB, delivering semantic caching, multi-layer memory, knowledge seeding,
 and data retrieval through MCP tooling. If you're new here, this doc is the map — it doesn't
 replace the other docs in this repo, it tells you which one to open next.
@@ -11,7 +11,7 @@ replace the other docs in this repo, it tells you which one to open next.
 
 - **Repo:** `https://github.com/owentechnologist/dragonfly-harness.git` (remote `origin`)
 - **Local checkout:** this directory
-- **Branch holding the current code (DragonFlyris, the stuff this doc describes): `main`.**
+- **Branch holding the current code (DADS, the stuff this doc describes): `main`.**
   `main` used to point at a different, unrelated project (an earlier search-index/
   semantic-routing experiment over "zoo revenue" data) with no shared commit history with this
   codebase. That old history hasn't been deleted — it's preserved under the branch
@@ -23,7 +23,7 @@ replace the other docs in this repo, it tells you which one to open next.
 ```bash
 git clone https://github.com/owentechnologist/dragonfly-harness.git
 cd dragonfly-harness
-git checkout main   # this is now DragonFlyris; the old search-index project lives on
+git checkout main   # this is now DADS; the old search-index project lives on
                      # as the zoo-revenue-legacy branch
 ```
 
@@ -151,7 +151,7 @@ Two MCP servers exist here, and they point in **opposite directions** — easy t
   counting), `run_readonly_lua`, and `redis_command` (raw escape hatch, read-only verbs only
   run immediately — anything else needs human confirmation, see §5).
 - **`inbound_mcp.py` — inbound.** This exposes *this harness's own chat agent* over stdio, so an
-  external agent (Claude Code, Claude Desktop, or any MCP client) can consult DragonFlyris the
+  external agent (Claude Code, Claude Desktop, or any MCP client) can consult DADS the
   way a human uses the chat UI. It authenticates once at startup with an API key and exposes:
   `ask` (freestyle conversation), `ask_guided` + `describe_table` (pin down the table/columns
   before asking, instead of letting the model guess), `search_knowledge`, `list_datasets`, and
@@ -163,7 +163,7 @@ Config for the inbound server (point your MCP client at it):
 ```json
 {
   "mcpServers": {
-    "dragonflyris": {
+    "dads": {
       "command": "/path/to/conversational-agent/venv/bin/python",
       "args": ["inbound_mcp.py", "-U", "redis://localhost:6379"],
       "env": {
