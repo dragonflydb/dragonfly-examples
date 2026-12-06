@@ -5,9 +5,10 @@ memory management, and deterministic data retrieval through MCP tooling, behind 
 (browser chat, data librarian dashboard, JSON API, inbound MCP, and the direct `dfly-mcp`
 toolbox). `DADS_BLUEPRINT.md` walks through the doors and the request journey.
 
-This folder is a snapshot of the dragonfly-harness project at commit `265cb20`. Unlike the
+This folder is a snapshot of the dragonfly-harness project at commit `bd49c73`. Unlike the
 rest of this repository, it is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE).
 
+![DADS starting premise](./images/DADS_StartingPremise.png)
 ![Slide1](./images/slide1.png)
 ![Slide2](./images/slide2.png)
 ![Slide3](./images/slide3.png)
@@ -232,17 +233,26 @@ source venv/bin/activate
 
 ## once in a session you will be able to chat with your agent. 
 
-## Your facts and preferences will be remembered as you chat and if you leave and later retun to a session, the agent will load data points from dragonfly specific to your session to maintain continuity.
+![Chat-Only mode](./images/Chat-Only-Mode.png)
+
+## Your facts and preferences will be remembered as you chat and if you leave and later return to a session, the agent will load data points from dragonfly specific to your session to maintain continuity.
 
 ## if, while in a regular chat, you find yourself repeating a similar question/response, you will experience semantic caching where the agent will use vector search to locate a similar prompt and return you the saved response rather than calculating a new one.
 
 In the WebUI, a reply that came from the semantic cache, or was just saved to it, shows a brain icon (🧠) underneath. If you own that cached answer, a 'Forget' button beside the icon deletes it, so the next similar question gets a fresh answer. A cached answer shared by another user shows the icon without the button. JSON API replies carry the same information in a `cache` field: `{"entry_id", "status": "hit" | "stored", "forgettable"}`.
 
-## there is a tool mode which does *not* allow for semantic caching of user questions, because it is assumed that in tool mode users will always want 'fresh' data.
+## The brain Icon shows non-deterministic results while a link to a query (which appears under every deterministic data query response) guarantees you are seeing live data from your Dragonfly data source.  You can nudge the Assisted-Query-Mode to call a tool and query the data by clicking the magnifying glass 'Look it up' option that appears under a response.
 
-## Tool mode utilizes the mcp tools and loads them dynamically as needed and triggered by selecting the 'Manual-Query-Mode' radio button at the bottom left of the WebUI. The other two buttons are 'Chat-Only-Mode' (the default, no tools) and 'Assisted-Query-Mode' (described below).
 
-## Once 'Manual-Query-Mode' is selected, user prompts will be interpreted for the most part as requests for data from dragonfly and the LLM will endeavor to call the correct tool as neccessary to answer data-related questions using Dragonly search.  
+![Transition to Assisted-Query mode](./images/transition-to-assisted-query.png)
+
+## The Assisted Query mode will distinguish between responses that come from the Agent memory or training or creativity vs deterministic query results. 
+
+![Assisted-Query mode](./images/Assisted-Query-mode.png)
+
+## there is a tool mode which does *not* allow for semantic caching of user questions, because it is assumed that in tool mode users will always want 'fresh' data.  Tool mode utilizes the mcp tools and loads them dynamically as needed and triggered by selecting the 'Manual-Query-Mode' radio button at the bottom left of the WebUI. 
+
+## 'Manual-Query-Mode' is selected, user prompts will be interpreted for the most part as requests for data from dragonfly and the LLM will endeavor to call the correct tool as necessary to answer data-related questions using Dragonfly search.  The Agent will ask for confirmation of 'table and column' from the user and play dumber than it does when in Assisted-Query-Mode.
 
 ## Assisted mode (the WebUI's 'Assisted-Query-Mode', or API callers): converse normally and let the agent decide, turn by turn, whether to look the answer up.
 
@@ -255,12 +265,16 @@ uv run api_client_demo.py --session demo-2 --assisted-mode "which instrument has
 uv run api_client_demo.py --session demo-2 --assisted-mode "and how many of those are 5 stars?"
 ```
 
-## There are 3 additional panes in the WebUI beyond the chat window: 
-1. a log of LLM and tool calls at the right of the screen (minimized by default)
-2. a data results printout -even farther to the right-  when VERBATIM mode is triggered - either by the user typing a tool API call explictly in the chat field, or more simply, by the user clicking the 'Tools Form' button to the right of the chat input field and then selecting a tool and interacting with it by providing inputs (target indexes, field names, and values to use).
-3. A help pane (next to the chat pane) that reminds the user of the available tools and indexes.
+## The WebUI beyond the chat window
 
-![BusySession](./images/busysession1.png)
+Two side panes sit to the right of the chat. Both are collapsed by default; click ◀ to open one.
+
+![Busy session with the side panes open](./images/busysession-owen.png)
+
+1. **Memory & LLM Activity:** a log of each turn's memory lookups, cache checks, LLM calls and tool calls.
+2. **Results:** the raw output of tools you call directly with the **Tools Form** button next to the chat box. Pick a tool and fill in its inputs (target indexes, field names, and values to use). These calls never go through the LLM and are never saved to memory, history, or facts. Drag the pane's left edge to resize it.
+
+Next to **Tools Form**, the **SQL Tool** button opens a dialog that runs a SQL query directly and shows its most recent result. Its **Get Help** button asks the LLM about that query. Both buttons are available in Assisted-Query-Mode and Manual-Query-Mode.
 
 ### Additional data can be loaded that contains reviews of musical instruments and accessories:
 
