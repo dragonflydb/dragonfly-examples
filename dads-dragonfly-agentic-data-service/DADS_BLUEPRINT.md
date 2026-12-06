@@ -384,7 +384,7 @@ Query shapes that keep working become hints for the next similar question.
 
 ```mermaid
 flowchart LR
-    TC["Tool call<br/>scoped, gated, executed"] --> LOG["Log the shape<br/>idx_tool_log · 30-day TTL"]
+    TC["Tool call<br/>scoped, gated, executed"] --> LOG["Log the shape<br/>idx_tool_log · 1-year TTL"]
     LOG --> DL["Decision ledger<br/>3 successes → confirmed"]
     DL --> HINT["Hint next time<br/>RRF hybrid search · own or curated"]
     HINT --> TC

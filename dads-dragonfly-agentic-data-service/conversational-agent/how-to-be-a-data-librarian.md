@@ -174,11 +174,12 @@ are one bounded LLM pass (at most 2000 tokens, 300 s timeout) that reads the fin
 report and writes up to six prioritized actions, each citing its evidence. If the model is
 slow or down, the numbers are still complete without it.
 
-**Running it.** In the browser, use the **Usage Report** card on `/librarian`: pick 1, 7 or
-30 days, optionally tick *AI recommendations*, and click *Run report*. From a terminal:
+**Running it.** In the browser, use the **Usage Report** card on `/librarian`: pick 1, 7,
+30 or 90 days, or 1 year, optionally tick *AI recommendations*, and click *Run report*. From
+a terminal:
 
 ```bash
-# last 7 days (the default); --days is clamped to 1-30
+# last 7 days (the default); --days is clamped to 1-365
 python librarian_cli.py report
 
 # add the LLM recommendations (slower; waits up to --timeout, default 360 s)
@@ -193,9 +194,9 @@ Both call `GET /librarian/report?days=N[&ai=1]`, which you can also call with `c
 **Saved reports.** Every report generated this way (the page's *Run report* button, the
 `report` command, or the route itself) is saved in Dragonfly with no expiry, under an id
 that is its UTC creation time to the millisecond, along with who ran it, the window and
-whether it had AI recommendations. Saved reports outlive the 30 days of audit data any one
-report can see, so they are the record to compare against over months. The page lists them
-under *Saved reports* with a View button; from a terminal:
+whether it had AI recommendations. Saved reports outlive the audit data behind them (kept one
+year), so they are the record to compare against over longer spans. The page lists them under *Saved reports* with a View button; from a
+terminal:
 
 ```bash
 python librarian_cli.py reports list                            # newest first, no bodies
@@ -206,7 +207,8 @@ The `storage` command asks the route not to save (`save=0`), so it doesn't add a
 time. Saved reports include the prompts and errors shown in the failures, slowest-calls and
 re-ask tables, so they keep a copy of those user prompts for as long as the report is kept.
 
-The window stops at 30 days because audit documents expire after `TOOL_LOG_TTL_SECONDS`.
+The window stops at one year because audit documents expire after `TOOL_LOG_TTL_SECONDS`
+(one year); the cap follows that setting.
 Turns audited before a field existed (tokens, tool calls, answer path) are left out of the
 averages that need it, so older windows can show fewer "detailed" calls than total calls.
 

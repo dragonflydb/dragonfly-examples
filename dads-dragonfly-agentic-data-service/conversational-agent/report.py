@@ -10,7 +10,7 @@ build_report reads only what is already in Dragonfly and returns plain JSON.
 Every number is computed here, not by a model; `recommend` is the one optional
 LLM pass, and it only reads the finished report. Dragonfly's FT.AGGREGATE has
 no QUANTILE reducer, so documents are fetched with FT.SEARCH and aggregated in
-Python -- a 30-day window (TOOL_LOG_TTL_SECONDS) is small enough for that.
+Python -- a window of at most a year (TOOL_LOG_TTL_SECONDS) is small enough for that.
 """
 
 from __future__ import annotations

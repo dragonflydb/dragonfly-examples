@@ -74,7 +74,7 @@ h2.section-title { font-size: 15px; font-weight: 700; margin: 34px 0 6px; }
   <div class='card'>
     <form class='trim-form' onsubmit='return runReport(event)'>
       <span>Last</span>
-      <select id='rep-days'><option value='1'>1 day</option><option value='7' selected>7 days</option><option value='30'>30 days</option></select>
+      <select id='rep-days'><option value='1'>1 day</option><option value='7' selected>7 days</option><option value='30'>30 days</option><option value='90'>90 days</option><option value='365'>1 year</option></select>
       <label><input id='rep-ai' type='checkbox'> AI recommendations</label>
       <button type='submit' class='btn-primary btn-sm'>Run report</button>
       <span id='rep-status' class='ds-status'></span>

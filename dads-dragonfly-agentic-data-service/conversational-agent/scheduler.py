@@ -17,7 +17,7 @@ running -> pending on retry. Two structures carry it:
    attempts, payload, run_at, created_at, last_error. No TTL: a job record is
    a durable log of work this deployment decided to do, so it follows the
    decision ledger's no-expiry convention (settings.py DECISION_KEY_PREFIX)
-   rather than the tool log's 30-day one.
+   rather than the tool log's TOOL_LOG_TTL_SECONDS.
 
 Separately, every claim and every success also appends one JSON-lines record
 (job_id, ts, status) to SCHEDULER_JOB_LOG_FILE, a plain local file outside

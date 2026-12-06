@@ -6,7 +6,7 @@ memory management, and deterministic data retrieval through MCP tooling, behind 
 toolbox). `DADS_BLUEPRINT.md` walks through the doors and the request journey.
 
 This folder is a snapshot of the dragonfly-harness project (nickname DragonFlyris) at
-commit `818838b`. Unlike the rest of this repository, it is licensed under the Apache
+commit `8a1087b`. Unlike the rest of this repository, it is licensed under the Apache
 License 2.0; see [`LICENSE`](LICENSE).
 
 ![Slide1](./images/slide1.png)

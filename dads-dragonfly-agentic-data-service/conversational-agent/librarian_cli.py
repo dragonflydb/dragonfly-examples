@@ -269,7 +269,7 @@ def build_parser() -> argparse.ArgumentParser:
     a.set_defaults(func=jobs_cancel)
 
     a = sub.add_parser("report", help="the full usage report (what the librarian page's Usage Report card shows)")
-    a.add_argument("--days", type=int, default=7, help="window in days; the server clamps it to 1-30 (default 7)")
+    a.add_argument("--days", type=int, default=7, help="window in days; the server clamps it to 1-365, how long audit data is kept (default 7)")
     a.add_argument("--ai", action="store_true", help="add the LLM recommendations pass (slower)")
     a.add_argument("--timeout", type=int, default=360,
                    help="seconds to wait; the AI pass alone may take up to 300 (default 360)")

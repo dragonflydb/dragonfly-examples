@@ -190,7 +190,7 @@ TOPK_MAX_INCRBY  = 100000  # TOPK.INCRBY rejects increments outside 1-100000
 
 TOOL_LOG_INDEX_NAME        = os.getenv("TOOL_LOG_INDEX_NAME",  INDEX_NAMESPACE + "idx_tool_log")
 TOOL_LOG_KEY_PREFIX        = os.getenv("TOOL_LOG_KEY_PREFIX",  INDEX_NAMESPACE + "toollog:")
-TOOL_LOG_TTL_SECONDS       = int(os.getenv("TOOL_LOG_TTL_SECONDS", str(86400 * 30)))  # 30 days
+TOOL_LOG_TTL_SECONDS       = int(os.getenv("TOOL_LOG_TTL_SECONDS", str(86400 * 365)))  # one year: tool log and audit trail stay searchable that long
 TOOL_LOG_DISTANCE_THRESHOLD = float(os.getenv("TOOL_LOG_DISTANCE_THRESHOLD", "0.3"))  # cosine distance
 TOOL_LOG_HINT_LIMIT         = int(os.getenv("TOOL_LOG_HINT_LIMIT", "3"))  # prior tool calls surfaced as hints
 TOOL_LOG_CONFIDENT_COUNT    = int(os.getenv("TOOL_LOG_CONFIDENT_COUNT", "3"))  # success count at which a shape's hint wording escalates to "strongly prefer"
@@ -304,7 +304,7 @@ ACCOUNT_KEY_PREFIX = os.getenv("ACCOUNT_KEY_PREFIX", INDEX_NAMESPACE + "account:
 # read by exact key, never by similarity search, so it's deliberately a plain
 # hash: no TTL, no embeddings, and no FT index to keep in sync. Being a durable
 # trust record it follows the account hash's no-TTL convention rather than the
-# tool log's 30-day one.
+# tool log's TOOL_LOG_TTL_SECONDS.
 #
 # `confirmations` is a ledger-local monotonic tally, NOT a live mirror of
 # agent.py's _shape_success_count(): the toollog entries that count was
@@ -314,7 +314,7 @@ ACCOUNT_KEY_PREFIX = os.getenv("ACCOUNT_KEY_PREFIX", INDEX_NAMESPACE + "account:
 DECISION_KEY_PREFIX = os.getenv("DECISION_KEY_PREFIX", INDEX_NAMESPACE + "decision:")
 
 # Every usage report the librarian generates, kept with no expiry so reports
-# can be compared over months -- longer than the 30 days of audit data any one
+# can be compared over years -- longer than the one-year window any one
 # report can see. One string per report (its JSON), plus a sorted set of report
 # ids scored by creation time for listing (report.py's save_report).
 REPORT_KEY_PREFIX = os.getenv("REPORT_KEY_PREFIX", INDEX_NAMESPACE + "report:")

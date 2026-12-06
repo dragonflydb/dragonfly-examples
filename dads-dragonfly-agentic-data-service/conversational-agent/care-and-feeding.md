@@ -442,7 +442,7 @@ of the fix described in `mcp/README.md`'s own hybrid-search section — it used 
 whole KNN bracket expression where Dragonfly wants a bare `@field`, failing identically against
 every index including `idx_tool_log`, not something specific to `ON JSON`.
 
-Documents expire after `TOOL_LOG_TTL_SECONDS` (30 days), re-`EXPIRE`d on every write so the
+Documents expire after `TOOL_LOG_TTL_SECONDS` (one year), re-`EXPIRE`d on every write so the
 clock runs from a document's last update rather than its first. That cap is a decision, not an
 oversight: the audit record must not grow without bound the way the underlying request/response
 streams currently do.

@@ -2761,16 +2761,17 @@ def librarian_delete_knowledge(entry_id):
 @app.route("/librarian/report", method="GET")
 @_require_role("librarian")
 def librarian_report():
-    """report.build_report over the last `days` (1-30) days, plus the optional
-    LLM recommendations when `ai=1`. Audit documents expire after
-    TOOL_LOG_TTL_SECONDS, so 30 days is as far back as there is data.
+    """report.build_report over the last `days` days, plus the optional LLM
+    recommendations when `ai=1`. The window is capped at TOOL_LOG_TTL_SECONDS
+    (a year): audit documents older than that have expired, so a longer
+    window would show nothing more.
 
     Every report is saved for good (report.save_report) and comes back with
     `saved`: its id and creation time. `save=0` skips that, for callers that
     only want one section (librarian_cli.py storage)."""
     response.content_type = "application/json"
     try:
-        days = min(30, max(1, int(request.query.get("days") or 7)))
+        days = min(TOOL_LOG_TTL_SECONDS // 86400, max(1, int(request.query.get("days") or 7)))
     except ValueError:
         days = 7
     with_ai = request.query.get("ai") == "1"
