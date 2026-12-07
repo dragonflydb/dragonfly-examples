@@ -4,7 +4,7 @@
 > It encodes architecture knowledge, hard-won operational lessons, and optimal patterns
 > so the AI doesn't fall into common Redis-assumption traps.
 >
-> **Verified against Dragonfly v2.1** (tag `v2.1.0`, November 2026).
+> **Verified against Dragonfly v2.1** (tag `v2.1`, released 2026-11-04).
 
 ## 1. What Is DragonflyDB
 
