@@ -1,0 +1,2 @@
+plotly>=5.0
+matplotlib>=3.0
