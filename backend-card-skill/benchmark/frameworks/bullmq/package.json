@@ -1,0 +1,13 @@
+{
+  "name": "bullmq-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-threaded BullMQ v5 benchmark driver for the Datastore Card",
+  "dependencies": {
+    "bullmq": "5.58.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
