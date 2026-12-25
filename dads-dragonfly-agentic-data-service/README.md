@@ -5,7 +5,7 @@ memory management, and deterministic data retrieval through MCP tooling, behind 
 (browser chat, data librarian dashboard, JSON API, inbound MCP, and the direct `dfly-mcp`
 toolbox). `DADS_BLUEPRINT.md` walks through the doors and the request journey.
 
-This folder is a snapshot of the dragonfly-harness project at commit `bd49c73`. Unlike the
+This folder is a snapshot of the dragonfly-harness project at commit `4844c08`. Unlike the
 rest of this repository, it is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE).
 
 ![DADS starting premise](./images/DADS_StartingPremise.png)
@@ -19,6 +19,8 @@ rest of this repository, it is licensed under the Apache License 2.0; see [`LICE
 ![Slide8](./images/slide8.png)
 ![Slide8a](./images/slide8a_DADS_Overview_bullets.png)
 ![Slide9](./images/slide9.png)
+
+**The dragon's hoard:** an animated map of the data DADS keeps in Dragonfly, drawn as concentric rings guarded by a coiled dragon. The rings hold security, audit and provenance, metadata and knowledge, and agent streams and job queues, around a golden core of business data. Click a ring to see its key patterns and data structures. GitHub shows only the source of [`DADS_Data_Layers_Fun/dragons-hoard.html`](./DADS_Data_Layers_Fun/dragons-hoard.html), so download the file and open it in a browser to see the animation.
 
 ## Patterns implemented
 

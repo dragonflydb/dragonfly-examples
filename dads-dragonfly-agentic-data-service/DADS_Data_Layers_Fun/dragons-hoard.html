@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The dragon's hoard</title>
+<meta name="claude:search" content="An animated map of the data kept in Dragonfly by the DADS agentic data service, drawn as concentric rings guarded by a coiled dragon. Rings for security, audit and provenance, metadata and knowledge, agent streams and job queues, and a golden core of business data, with drifting sparks for assessment data. Click a ring to see its key patterns and data structures. Also a fantasy-style data architecture diagram or hoard map.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0910;--bg2:#141019;--ink:#f1e9da;--dim:#b9ad98;--gold:#e8b04a;--ember:#ff7a45;--jade:#46d2a9;--rune:#7fb2ff;--steel:#c9d3e6;--bronze:#d08a52;--line:#2a2230}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);color:var(--gold)}
+h2{font-size:clamp(26px,3.4vw,38px);color:var(--gold);margin-bottom:10px}
+h3{font-size:20px}
+p{margin:0}
+.lede{color:var(--dim);max-width:62ch;margin-top:12px}
+.hero{background:radial-gradient(120% 90% at 50% 40%,#1d1424 0%,var(--bg) 70%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:24px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.cv{position:relative;width:100%;aspect-ratio:1;max-width:760px;margin:0 auto}
+canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.tip{position:absolute;pointer-events:none;background:#0b0910ee;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.rings{display:flex;flex-direction:column;gap:6px}
+.rings button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;min-height:44px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.rings button:hover{background:#ffffff08}
+.rings button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rings button[aria-pressed=true]{background:#ffffff0d;border-color:var(--line)}
+.sw{width:14px;height:14px;border-radius:50%}
+.rings b{font-family:Cinzel,Georgia,serif;font-size:17px;display:block}
+.rings small{color:var(--dim);font-size:13.5px;display:block}
+.detail{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.detail h3{margin-bottom:6px}
+.detail .role{color:var(--dim);margin-bottom:12px}
+.keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.keys li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
+.keys svg{width:30px;height:30px}
+code{font:13.5px/1.4 'JetBrains Mono',ui-monospace,monospace;color:var(--ink);overflow-wrap:anywhere}
+.keys span{display:block;color:var(--dim);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.controls button{font:600 14px Inter,sans-serif;color:var(--ink);background:#ffffff0a;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.controls button:hover{background:#ffffff14}
+.controls button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.shapes{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}
+.shape{background:#ffffff06;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.shape svg{width:44px;height:44px}
+.shape b{display:block;font-size:15px}
+.shape span{color:var(--dim);font-size:14px;display:block}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}}
+.step{border-left:3px solid var(--c);padding:6px 0 6px 12px}
+.step b{display:block;font-family:Cinzel,Georgia,serif;font-size:16px;color:var(--c)}
+.step span{color:var(--dim);font-size:14px}
+.note{color:var(--dim);font-size:13px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+
+
+<section class="band hero">
+  <div class="wrap">
+    <h1>The dragon’s hoard</h1>
+    <p class="lede">Everything DADS keeps in Dragonfly, drawn as rings of a single hoard. Wards of security and chronicles of audit on the outside, runes of metadata and the wingbeat of streams within, and a golden core of business data at the heart. Sparks of assessment drift through all of it. Click or tap a ring.</p>
+    <div class="stage">
+      <div class="cv" id="cv"><canvas id="c" aria-label="Concentric rings of data guarded by a coiled dragon" role="img"></canvas><div class="tip" id="tip"></div></div>
+      <div>
+        <div class="rings" id="rings"></div>
+        <div class="controls">
+          <button id="play" type="button">Pause</button>
+          <button id="flow" type="button">Send a request</button>
+          <button id="all" type="button">Show every ring</button>
+        </div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>One request’s flight through the rings</h2>
+    <p class="lede">Press “Send a request” to watch it: a spark leaves the ward, is checked and queued, reaches the hoard, and returns as a recorded answer.</p>
+    <div class="flow" id="steps"></div>
+  </div>
+</section>
+
+<section class="band shapes">
+  <div class="wrap">
+    <h2>The shapes of the hoard</h2>
+    <p class="lede">Each ring is built from Dragonfly’s native structures. These marks are the ones drifting in the rings above.</p>
+    <div class="grid" id="shapes"></div>
+    <p class="note">Key names come from the dragonfly-harness code; most carry the deployment’s index namespace in front, shown here as &lt;ns&gt;.</p>
+  </div>
+</section>
+
+<script>
+{
+const C={security:'#c9d3e6',audit:'#d08a52',meta:'#7fb2ff',behave:'#ff7a45',core:'#e8b04a',spark:'#fff2c4',jade:'#46d2a9'};
+const SH={
+ stream:{n:'Stream',d:'Append-only log read by consumer groups; the backbone of queued turns.'},
+ list:{n:'List',d:'Blocking hand-off: a caller BLPOPs its answer instead of polling.'},
+ set:{n:'Set',d:'Registries of who is active, claimed by worker pools.'},
+ string:{n:'String',d:'A single value: keys, flags, re-readable results.'},
+ hash:{n:'Hash',d:'Field maps: accounts, trust records, counters, jobs.'},
+ json:{n:'JSON',d:'Documents with nested fields, indexed for search.'},
+ vector:{n:'Vector',d:'Embeddings searched by meaning (KNN, hybrid with RRF).'},
+ zset:{n:'Sorted set',d:'Ordered by time or score: what is due next.'},
+ topk:{n:'Top-K',d:'Probabilistic counters of the heaviest users and sessions.'},
+ index:{n:'Search index',d:'FT.* indexes discovered live; the map of every dataset.'}
+};
+const R=[
+ {id:'security',name:'The Warding Circle',short:'Security & access',r:[.76,.88],speed:.02,color:C.security,
+  role:'Who may enter, and with what power. Every door checks the ward before anything else moves.',
+  types:['hash','string','hash','string'],
+  keys:[['hash','<ns>account:<user>','Account record: role (user or librarian) and credentials'],['string','api_key:…','One live API key per account; minted only with a password'],['set','choreo registries','Only sessions admitted by a door are ever claimed'],['string','confirm_command','Writes wait here for a human; the model has no path to it']]},
+ {id:'audit',name:'The Chronicle',short:'Provenance & audit',r:[.60,.74],speed:-.03,color:C.audit,
+  role:'The dragon never forgets: every request, response, tool call and trust decision is written down.',
+  types:['json','json','hash','zset','hash'],
+  keys:[['json','<ns>audit:* · idx_audit','One searchable document per request/response pair, from every door'],['json','<ns>toollog:* · idx_tool_log','Each tool call with its normalised shape; 30-day TTL'],['hash','<ns>decision:<shape>','Trust ledger: confirmed, librarian_approved, corrections'],['zset','<ns>reports','Index of usage reports; each report is a string'],['hash','<ns>ops_counts · workaround_counts','Counters of operations and model workarounds']]},
+ {id:'meta',name:'The Runes',short:'Metadata & knowledge',r:[.44,.58],speed:.045,color:C.meta,
+  role:'The words that make queries work: what each dataset means, what its fields are, and the house rules.',
+  types:['index','vector','json','json'],
+  keys:[['index','FT._LIST · FT.INFO','Datasets are whatever indexes exist; nothing is hard-coded'],['vector','dataset topic text','Index name + fields + librarian description, embedded for the topic gate'],['json','knowledge base','Rules always on; facts hybrid-searched per turn (knowledge/builtin)'],['json','exemplars · session selection','Curated sample queries and each session’s locked datasets']]},
+ {id:'behave',name:'The Wingbeat',short:'Streams & job queues',r:[.24,.42],speed:-.07,color:C.behave,
+  role:'Motion that survives failure: queued turns, worker groups, waits, schedules and memory, so the agent can recover and scale.',
+  types:['stream','stream','list','string','set','zset','vector','json'],
+  keys:[['stream','session:<id>:requests / :responses','XADD in, cg_agent / cg_mcp_agent / cg_auditor read; unacked stays pending'],['list','session:<id>:wait:<request_id>','The caller blocks here for its answer'],['string','session:<id>:result:<request_id>','Re-readable answer after a timeout'],['zset','<ns>scheduler:due + scheduler:job:*','Job queue: idle sessions consolidated into memory'],['vector','<ns>llm_semantic_cache','Cached Chat-only answers matched by meaning'],['json','<ns>checkpoint · <ns>store','Session history and long-term facts, recalled each turn']]},
+ {id:'core',name:'The Hoard',short:'Business data',r:[0,.22],speed:.11,color:C.core,
+  role:'The gold itself. Every answer is worth what it brings back from here, read only through gated tools.',
+  types:['json','vector','hash','json'],
+  keys:[['json','review:* · idx_musicequipment_reviews','Instrument reviews with inferred schema'],['vector','$.embedding','768-dim vectors for semantic and hybrid search'],['hash','idx_zoo_revenue','Stream events turned into indexed hashes'],['json','takearide:* · 7 indexes','Rideshare data kept current by change data capture']]}
+];
+const SPARK={name:'Embers of assessment',color:C.spark,role:'Shimmering through every ring: data that judges and improves the rest.',
+  keys:[['topk','topk:tokens:user / :session','Top-K token use by day, month and year'],['hash','decision ledger','Three successes earn trust; failures only dent it'],['string','cardinality_override:*','A user’s yes to a large grouping, remembered briefly'],['hash','cache_forget counts','How often owners forget cached answers']]};
+
+/* glyph drawing (shared by canvas and svg) */
+function glyph(g,t,x,y,s,col){
+ g.save();g.translate(x,y);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=Math.max(1.2,s*.12);g.lineCap='round';g.lineJoin='round';
+ const P=()=>g.beginPath();
+ switch(t){
+  case'stream':P();for(let i=-1;i<=1;i++){g.moveTo(-s*.8,i*s*.4);g.lineTo(s*.3,i*s*.4);}g.stroke();P();g.moveTo(s*.3,-s*.7);g.lineTo(s*.85,0);g.lineTo(s*.3,s*.7);g.stroke();break;
+  case'list':for(let i=0;i<3;i++){P();g.rect(-s*.6,-s*.7+i*s*.5,s*1.2,s*.34);g.fill();}break;
+  case'set':[[-.4,-.3],[.35,-.35],[0,.35],[.5,.4],[-.5,.45]].forEach(([a,b])=>{P();g.arc(a*s,b*s,s*.16,0,7);g.fill();});break;
+  case'string':P();g.moveTo(-s*.2,-s*.8);g.lineTo(s*.2,0);g.lineTo(-s*.2,s*.8);g.moveTo(s*.2,0);g.lineTo(s*.6,-s*.3);g.stroke();break;
+  case'hash':P();for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6;g.lineTo(Math.cos(a)*s*.8,Math.sin(a)*s*.8);}g.closePath();g.stroke();P();g.arc(0,0,s*.2,0,7);g.fill();break;
+  case'json':P();g.moveTo(-s*.3,-s*.8);g.quadraticCurveTo(-s*.65,-s*.8,-s*.6,-s*.3);g.lineTo(-s*.85,0);g.lineTo(-s*.6,s*.3);g.quadraticCurveTo(-s*.65,s*.8,-s*.3,s*.8);g.moveTo(s*.3,-s*.8);g.quadraticCurveTo(s*.65,-s*.8,s*.6,-s*.3);g.lineTo(s*.85,0);g.lineTo(s*.6,s*.3);g.quadraticCurveTo(s*.65,s*.8,s*.3,s*.8);g.stroke();P();g.arc(0,0,s*.14,0,7);g.fill();break;
+  case'vector':P();for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;g.moveTo(0,0);g.lineTo(Math.cos(a)*s*.85,Math.sin(a)*s*.85);}g.stroke();P();g.arc(0,0,s*.18,0,7);g.fill();break;
+  case'zset':P();g.moveTo(-s*.5,-s*.85);g.lineTo(-s*.5,s*.85);g.moveTo(s*.5,-s*.85);g.lineTo(s*.5,s*.85);for(let i=-2;i<=2;i++){g.moveTo(-s*.5,i*s*.35);g.lineTo(s*.5,i*s*.35);}g.stroke();break;
+  case'topk':P();g.moveTo(0,-s*.9);g.quadraticCurveTo(s*.75,-s*.1,s*.45,s*.55);g.quadraticCurveTo(0,s*.95,-s*.45,s*.55);g.quadraticCurveTo(-s*.7,0,0,-s*.9);g.fill();break;
+  case'index':P();g.ellipse(0,0,s*.85,s*.48,0,0,7);g.stroke();P();g.arc(0,0,s*.25,0,7);g.fill();break;
+ }
+ g.restore();
+}
+function svgGlyph(t,col){
+ const n=48,cv=document.createElement('canvas');cv.width=cv.height=n*2;const g=cv.getContext('2d');g.scale(2,2);glyph(g,t,n/2,n/2,n*.36,col);
+ return `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true"><image href="${cv.toDataURL()}" width="${n}" height="${n}"/></svg>`;
+}
+
+/* side list, detail, legend, steps */
+const ringsEl=document.getElementById('rings'),detail=document.getElementById('detail');
+ringsEl.innerHTML=R.map(r=>`<button type="button" data-id="${r.id}" aria-pressed="false"><i class="sw" style="background:${r.color}"></i><span><b style="color:${r.color}">${r.name}</b><small>${r.short}</small></span></button>`).join('')+
+ `<button type="button" data-id="spark" aria-pressed="false"><i class="sw" style="background:${C.spark};box-shadow:0 0 10px ${C.spark}"></i><span><b style="color:${C.spark}">${SPARK.name}</b><small>Assessment & improvement</small></span></button>`;
+let sel=null;
+function showDetail(id){
+ sel=id;const r=id==='spark'?SPARK:R.find(x=>x.id===id);
+ ringsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ if(!r){detail.innerHTML='<p class="role">Every ring shown. Pick one to read what it holds.</p>';return;}
+ const col=r.color;
+ detail.innerHTML=`<h3 style="color:${col}">${r.name}</h3><p class="role">${r.role}</p><ul class="keys">${r.keys.map(([t,k,d])=>`<li>${svgGlyph(t,col)}<div><code>${k.replace(/</g,'&lt;')}</code><span>${SH[t].n} · ${d}</span></div></li>`).join('')}</ul>`;
+}
+ringsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDetail(sel===b.dataset.id?null:b.dataset.id)});
+document.getElementById('all').onclick=()=>showDetail(null);
+document.getElementById('shapes').innerHTML=Object.entries(SH).map(([k,v])=>{
+ const home=R.filter(r=>r.keys.some(x=>x[0]===k)).concat(SPARK.keys.some(x=>x[0]===k)?[SPARK]:[]);
+ const col=home[0]?home[0].color:C.spark;
+ return `<div class="shape">${svgGlyph(k,col)}<div><b>${v.n}</b><span>${v.d}</span><span style="margin-top:6px">In: ${home.map(h=>`<span style="display:inline;color:${h.color}">${h.name}</span>`).join(', ')||'—'}</span></div></div>`}).join('');
+const STEPS=[['The ward',C.security,'Key or password checked; role decides which tools exist.'],['The runes',C.meta,'Datasets locked; the prompt is matched to their topics.'],['The wingbeat',C.behave,'XADD onto the session stream; a worker claims it.'],['The hoard',C.core,'Gated tools read the business data deterministically.'],['The chronicle',C.audit,'Answer published three ways and written to idx_audit.']];
+document.getElementById('steps').innerHTML=STEPS.map(([n,c,d])=>`<div class="step" style="--c:${c}"><b>${n}</b><span>${d}</span></div>`).join('');
+showDetail(null);
+
+/* canvas */
+const cv=document.getElementById('c'),g=cv.getContext('2d'),box=document.getElementById('cv'),tip=document.getElementById('tip');
+let W=0,dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=box.clientWidth;cv.width=cv.height=Math.round(W*dpr);}
+const sizer=new ResizeObserver(size);sizer.observe(box);size();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const items=[];R.forEach(r=>{const n=r.id==='core'?14:Math.round(26*(r.r[0]+r.r[1]));for(let i=0;i<n;i++)items.push({ring:r,t:r.types[i%r.types.length],a:rnd(0,6.283),f:rnd(.25,.75),s:rnd(.8,1.2)})});
+const sparks=Array.from({length:110},()=>({a:rnd(0,6.283),f:rnd(.05,.92),ph:rnd(0,6.283),sp:rnd(.6,2.2)}));
+let flights=[];
+function launch(){const a=rnd(0,6.283);flights.push({a,t0:T,ret:false});}
+document.getElementById('flow').onclick=()=>{launch();if(!playing)render();};
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,T=0,last=performance.now();
+const playBtn=document.getElementById('play');playBtn.textContent=playing?'Pause':'Play';
+playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';last=performance.now();if(playing)requestAnimationFrame(loop);};
+let hover=null;
+
+function arcText(txt,rad,ang,col,px){g.save();g.fillStyle=col;g.font=`700 ${px}px Cinzel, Georgia, serif`;g.textAlign='center';g.textBaseline='middle';
+ const w=[...txt].map(ch=>g.measureText(ch).width+px*.18),tot=w.reduce((a,b)=>a+b,0);let a=ang-tot/rad/2;
+ [...txt].forEach((ch,i)=>{const aa=a+w[i]/rad/2;g.save();g.translate(Math.cos(aa)*rad,Math.sin(aa)*rad);g.rotate(aa+Math.PI/2);g.fillText(ch,0,0);g.restore();a+=w[i]/rad;});g.restore();}
+
+function dragon(Rad,t){
+ const a0=t*.05-Math.PI/2,len=Math.PI*1.72,N=150,pts=[];
+ for(let i=0;i<=N;i++){const u=i/N,a=a0-u*len,w=Math.sin(u*Math.PI*7-t*1.4)*Rad*.018;pts.push([Math.cos(a)*(Rad+w),Math.sin(a)*(Rad+w),u,a]);}
+ for(let i=N;i>=0;i-=1){const [x,y,u]=pts[i],r=Rad*(.045*(1-u)+.008);g.beginPath();g.arc(x,y,r,0,7);
+  const k=i%6<3;g.fillStyle=k?'#8a2f1c':'#a8412266'.slice(0,7);g.fill();if(i%3===0){g.strokeStyle='#f0c56a99';g.lineWidth=1;g.beginPath();g.arc(x,y,r*.7,Math.PI*1.1+pts[i][3],Math.PI*1.9+pts[i][3]);g.stroke();}}
+ // dorsal spines
+ g.fillStyle='#e8b04a';for(let i=6;i<N-10;i+=7){const[x,y,u,a]=pts[i],r=Rad*(.045*(1-u)+.008),ox=Math.cos(a),oy=Math.sin(a);g.beginPath();g.moveTo(x+ox*r*.8-oy*r*.4,y+oy*r*.8+ox*r*.4);g.lineTo(x+ox*r*2,y+oy*r*2);g.lineTo(x+ox*r*.8+oy*r*.4,y+oy*r*.8-ox*r*.4);g.fill();}
+ // tail spade
+ const[tx,ty,,ta]=pts[N];g.save();g.translate(tx,ty);g.rotate(ta);g.fillStyle='#e8b04a';g.beginPath();g.moveTo(0,0);g.lineTo(Rad*.03,Rad*.035);g.lineTo(0,Rad*.07);g.lineTo(-Rad*.03,Rad*.035);g.fill();g.restore();
+ // head at pts[0], facing direction of travel (+angle)
+ const[hx,hy,,ha]=pts[0];g.save();g.translate(hx,hy);g.rotate(ha+Math.PI);const s=Rad*.06;
+ g.fillStyle='#a84122';g.beginPath();g.moveTo(-s*.2,-s*.9);g.quadraticCurveTo(s*1.6,-s*.7,s*2.1,0);g.quadraticCurveTo(s*1.6,s*.7,-s*.2,s*.9);g.closePath();g.fill();
+ g.strokeStyle='#e8b04a';g.lineWidth=Math.max(1.5,s*.12);g.beginPath();g.moveTo(s*.2,-s*.7);g.quadraticCurveTo(-s*.6,-s*1.6,-s*1.3,-s*1.5);g.moveTo(s*.2,s*.7);g.quadraticCurveTo(-s*.6,s*1.6,-s*1.3,s*1.5);g.stroke();
+ const glow=.6+.4*Math.sin(t*3);g.fillStyle=`rgba(255,122,69,${glow})`;g.beginPath();g.arc(s*.9,-s*.35,s*.16,0,7);g.arc(s*.9,s*.35,s*.16,0,7);g.fill();
+ // breath: embers toward center
+ for(let i=0;i<6;i++){const q=((t*.7+i/6)%1);g.fillStyle=`rgba(255,180,90,${(1-q)*.8})`;g.beginPath();g.arc(s*2.2+q*s*4,Math.sin(i*2+t*4)*s*.4*q,s*.12*(1-q)+1,0,7);g.fill();}
+ g.restore();
+}
+
+function render(){
+ const S=W*dpr;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S,S);g.setTransform(dpr,0,0,dpr,W/2*dpr,W/2*dpr);
+ const Rad=W/2*.86,px=Math.max(10,W*.021),focus=sel&&sel!=='spark'?sel:null;
+ // glow behind
+ const bg=g.createRadialGradient(0,0,0,0,0,Rad*1.1);bg.addColorStop(0,'#3a2410');bg.addColorStop(.35,'#1a1220');bg.addColorStop(1,'rgba(11,9,16,0)');g.fillStyle=bg;g.beginPath();g.arc(0,0,Rad*1.1,0,7);g.fill();
+ R.slice().reverse().forEach(r=>{
+  const on=!focus||focus===r.id,hov=hover===r.id,[a,b]=r.r;g.globalAlpha=on?1:.22;
+  g.beginPath();g.arc(0,0,b*Rad,0,7);if(a)g.arc(0,0,a*Rad,0,7,true);
+  if(r.id==='core'){const cg=g.createRadialGradient(0,0,0,0,0,b*Rad);const p=.85+.15*Math.sin(T*1.6);cg.addColorStop(0,'#fff1c0');cg.addColorStop(.35*p,'#e8b04a');cg.addColorStop(1,'#6b4310');g.fillStyle=cg;}
+  else g.fillStyle=r.color+(hov?'2e':'1c');g.fill('evenodd');
+  g.strokeStyle=r.color+(hov||focus===r.id?'cc':'66');g.lineWidth=hov?2:1;g.beginPath();g.arc(0,0,b*Rad,0,7);g.stroke();
+  if(a){g.setLineDash([2,6]);g.beginPath();g.arc(0,0,a*Rad,0,7);g.stroke();g.setLineDash([]);}
+  if(r.id==='behave'){ // flowing stream arcs
+   g.lineWidth=2;[.3,.5,.7].forEach((f,i)=>{g.strokeStyle=(i===1?C.jade:r.color)+'aa';g.setLineDash([10,14]);g.lineDashOffset=(i%2?1:-1)*T*40;g.beginPath();g.arc(0,0,(a+(b-a)*f)*Rad,0,7);g.stroke();});g.setLineDash([]);}
+  if(r.id==='security'){ // runic ward ticks
+   g.strokeStyle=r.color+'88';g.lineWidth=1.5;for(let i=0;i<72;i++){const an=i/72*6.283+T*r.speed;const r1=b*Rad-3,r2=b*Rad-(i%6?7:14);g.beginPath();g.moveTo(Math.cos(an)*r1,Math.sin(an)*r1);g.lineTo(Math.cos(an)*r2,Math.sin(an)*r2);g.stroke();}}
+  if(r.id!=='core')arcText(r.name.toUpperCase(),(a+(b-a)*.5)*Rad,-Math.PI/2+T*r.speed*.5,r.color,px);
+  g.globalAlpha=1;
+ });
+ // items
+ items.forEach(it=>{const r=it.ring,on=!focus||focus===r.id;const[a,b]=r.r;const rr=(r.id==='core'?(.06+it.f*.13):(a+(b-a)*it.f))*Rad;const an=it.a+T*r.speed*(r.id==='core'?1.5:1);
+  const x=Math.cos(an)*rr,y=Math.sin(an)*rr;g.globalAlpha=on?(r.id==='behave'||r.id==='core'?1:.9):.18;
+  if(r.id==='core'||r.id==='meta'&&it.t==='index'||r.id==='behave'&&it.t==='stream'){}
+  if(r.id==='core'||r.id==='meta'&&r.id==='index'){}
+  const col=r.id==='core'?'#3b2408':r.color;
+  glyph(g,it.t,x,y,px*.62*it.s,col);g.globalAlpha=1;});
+ // request flights
+ flights=flights.filter(f=>T-f.t0<6);flights.forEach(f=>{const u=(T-f.t0)/6;let rr,col;
+  if(u<.5){rr=(.9-u*2*.9)*Rad;col=C.ember;}else{rr=((u-.5)*2*.9)*Rad;col=C.jade;}
+  const an=f.a+u*1.2;const x=Math.cos(an)*rr,y=Math.sin(an)*rr;
+  for(let k=0;k<10;k++){const uu=Math.max(0,u-k*.006),r2=uu<.5?(.9-uu*2*.9)*Rad:((uu-.5)*2*.9)*Rad,a2=f.a+uu*1.2;g.fillStyle=col;g.globalAlpha=(1-k/10)*.8;g.beginPath();g.arc(Math.cos(a2)*r2,Math.sin(a2)*r2,px*.35*(1-k/12),0,7);g.fill();}
+  g.globalAlpha=1;g.shadowColor=col;g.shadowBlur=14;g.fillStyle='#fff';g.beginPath();g.arc(x,y,px*.3,0,7);g.fill();g.shadowBlur=0;});
+ // assessment sparks
+ const sf=sel==='spark';sparks.forEach(s=>{const tw=(Math.sin(T*s.sp+s.ph)+1)/2,rr=s.f*Rad,an=s.a+T*.015;const x=Math.cos(an)*rr,y=Math.sin(an)*rr,z=(sf?1.6:1)*(1+tw*2.2);
+  g.globalAlpha=(focus?.35:1)*(.15+tw*.85);g.strokeStyle=C.spark;g.lineWidth=1;g.beginPath();g.moveTo(x-z,y);g.lineTo(x+z,y);g.moveTo(x,y-z);g.lineTo(x,y+z);g.stroke();
+  if(sf&&tw>.85){glyph(g,'topk',x,y+z*2,px*.4,C.spark);}});g.globalAlpha=1;
+ dragon(Rad*.99,T);
+ // core label
+ g.globalAlpha=!focus||focus==='core'?1:.3;g.fillStyle='#3a1f05';g.font=`700 ${px*1.15}px Cinzel, Georgia, serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('THE HOARD',0,0);g.globalAlpha=1;
+}
+function loop(now){if(!playing)return;T+=Math.min(.05,(now-last)/1000);last=now;render();requestAnimationFrame(loop);}
+function ringAt(e){const b=cv.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=Math.hypot(x,y)/(b.width/2*.86);
+ if(d>.99&&d<1.16)return'dragon';return(R.find(r=>d>=r.r[0]&&d<=r.r[1])||{}).id||null;}
+cv.addEventListener('pointermove',e=>{const id=ringAt(e);hover=id&&id!=='dragon'?id:null;const r=R.find(x=>x.id===id);
+ if(id){const b=box.getBoundingClientRect();tip.textContent=id==='dragon'?'The guardian: Dragonfly itself, coiled around everything':`${r.name} · ${r.short}`;tip.style.left=Math.min(b.width-tip.offsetWidth-4,Math.max(4,e.clientX-b.left+12))+'px';tip.style.top=(e.clientY-b.top+14)+'px';tip.style.opacity=1;}else tip.style.opacity=0;if(!playing)render();});
+cv.addEventListener('pointerleave',()=>{hover=null;tip.style.opacity=0;if(!playing)render();});
+cv.addEventListener('click',e=>{const id=ringAt(e);if(id&&id!=='dragon')showDetail(sel===id?null:id);else if(!id)showDetail(null);if(!playing)render();});
+ringsEl.addEventListener('click',()=>{if(!playing)render();});
+document.fonts&&document.fonts.ready.then(()=>{if(!playing)render();});
+render();launch();if(playing)requestAnimationFrame(loop);
+}
+</script>
+
+</body>
+</html>
