@@ -5,7 +5,7 @@ memory management, and deterministic data retrieval through MCP tooling, behind 
 (browser chat, data librarian dashboard, JSON API, inbound MCP, and the direct `dfly-mcp`
 toolbox). `DADS_BLUEPRINT.md` walks through the doors and the request journey.
 
-This folder is a snapshot of the dragonfly-harness project at commit `4844c08`. Unlike the
+This folder is a snapshot of the dragonfly-harness project at commit `17a47d2`. Unlike the
 rest of this repository, it is licensed under the Apache License 2.0; see [`LICENSE`](LICENSE).
 
 ![DADS starting premise](./images/DADS_StartingPremise.png)
