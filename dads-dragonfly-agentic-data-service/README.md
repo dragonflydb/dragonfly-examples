@@ -20,6 +20,8 @@ rest of this repository, it is licensed under the Apache License 2.0; see [`LICE
 ![Slide8a](./images/slide8a_DADS_Overview_bullets.png)
 ![Slide9](./images/slide9.png)
 
+**The dragon's hoard:** an animated map of the data DADS keeps in Dragonfly, drawn as concentric rings guarded by a coiled dragon. The rings hold security, audit and provenance, metadata and knowledge, and agent streams and job queues, around a golden core of business data. Click a ring to see its key patterns and data structures. GitHub shows only the source of [`DADS_Data_Layers_Fun/dragons-hoard.html`](./DADS_Data_Layers_Fun/dragons-hoard.html), so download the file and open it in a browser to see the animation.
+
 ## Patterns implemented
 
 * **Semantic caching:** a vector search over earlier prompt/response pairs. A close enough match is returned without calling the LLM. Owners can forget an entry. See the brain icon notes below.
