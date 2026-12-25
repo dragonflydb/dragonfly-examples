@@ -108,8 +108,8 @@ const SH={
  stream:{n:'Stream',d:'Append-only log read by consumer groups; the backbone of queued turns.'},
  list:{n:'List',d:'Blocking hand-off: a caller BLPOPs its answer instead of polling.'},
  set:{n:'Set',d:'Registries of who is active, claimed by worker pools.'},
- string:{n:'String',d:'A single value: keys, flags, re-readable results.'},
- hash:{n:'Hash',d:'Field maps: accounts, trust records, counters, jobs.'},
+ string:{n:'String',d:'A single value: report bodies, short-lived flags, re-readable results.'},
+ hash:{n:'Hash',d:'Field maps: accounts and their API-key hash, trust records, counters, jobs.'},
  json:{n:'JSON',d:'Documents with nested fields, indexed for search.'},
  vector:{n:'Vector',d:'Embeddings searched by meaning (KNN, hybrid with RRF).'},
  zset:{n:'Sorted set',d:'Ordered by time or score: what is due next.'},
@@ -119,20 +119,20 @@ const SH={
 const R=[
  {id:'security',name:'The Warding Circle',short:'Security & access',r:[.76,.88],speed:.02,color:C.security,
   role:'Who may enter, and with what power. Every door checks the ward before anything else moves.',
-  types:['hash','string','hash','string'],
-  keys:[['hash','<ns>account:<user>','Account record: role (user or librarian) and credentials'],['string','api_key:…','One live API key per account; minted only with a password'],['set','choreo registries','Only sessions admitted by a door are ever claimed'],['string','confirm_command','Writes wait here for a human; the model has no path to it']]},
+  types:['hash','set','hash','set'],
+  keys:[['hash','<ns>account:<user>','Account record: role (user or librarian), password hash, and api_key_hash for the one live API key'],['set','<ns>choreo:active_sessions','Sessions admitted through the browser and API doors; worker pools claim only these'],['set','<ns>choreo:mcp_active_sessions','Sessions admitted through the inbound MCP door, kept apart for their own workers']]},
  {id:'audit',name:'The Chronicle',short:'Provenance & audit',r:[.60,.74],speed:-.03,color:C.audit,
   role:'The dragon never forgets: every request, response, tool call and trust decision is written down.',
   types:['json','json','hash','zset','hash'],
-  keys:[['json','<ns>audit:* · idx_audit','One searchable document per request/response pair, from every door'],['json','<ns>toollog:* · idx_tool_log','Each tool call with its normalised shape; 30-day TTL'],['hash','<ns>decision:<shape>','Trust ledger: confirmed, librarian_approved, corrections'],['zset','<ns>reports','Index of usage reports; each report is a string'],['hash','<ns>ops_counts · workaround_counts','Counters of operations and model workarounds']]},
+  keys:[['json','<ns>audit:* · idx_audit','One searchable document per request/response pair, from every door; same one-year default'],['json','<ns>toollog:* · idx_tool_log','Each tool call with its normalised shape; kept one year by default (TOOL_LOG_TTL_SECONDS)'],['hash','<ns>decision:<shape>','Trust ledger: confirmed, librarian_approved, corrections'],['zset','<ns>reports','Index of usage reports; each report is a string'],['hash','<ns>ops_counts · workaround_counts','Counters of operations and model workarounds']]},
  {id:'meta',name:'The Runes',short:'Metadata & knowledge',r:[.44,.58],speed:.045,color:C.meta,
   role:'The words that make queries work: what each dataset means, what its fields are, and the house rules.',
   types:['index','vector','json','json'],
   keys:[['index','FT._LIST · FT.INFO','Datasets are whatever indexes exist; nothing is hard-coded'],['vector','dataset topic text','Index name + fields + librarian description, embedded for the topic gate'],['json','knowledge base','Rules always on; facts hybrid-searched per turn (knowledge/builtin)'],['json','exemplars · session selection','Curated sample queries and each session’s locked datasets']]},
  {id:'behave',name:'The Wingbeat',short:'Streams & job queues',r:[.24,.42],speed:-.07,color:C.behave,
   role:'Motion that survives failure: queued turns, worker groups, waits, schedules and memory, so the agent can recover and scale.',
-  types:['stream','stream','list','string','set','zset','vector','json'],
-  keys:[['stream','session:<id>:requests / :responses','XADD in, cg_agent / cg_mcp_agent / cg_auditor read; unacked stays pending'],['list','session:<id>:wait:<request_id>','The caller blocks here for its answer'],['string','session:<id>:result:<request_id>','Re-readable answer after a timeout'],['zset','<ns>scheduler:due + scheduler:job:*','Job queue: idle sessions consolidated into memory'],['vector','<ns>llm_semantic_cache','Cached Chat-only answers matched by meaning'],['json','<ns>checkpoint · <ns>store','Session history and long-term facts, recalled each turn']]},
+  types:['stream','stream','list','string','zset','hash','vector','json'],
+  keys:[['stream','session:<id>:requests / :responses','XADD in, cg_agent / cg_mcp_agent / cg_auditor read; unacked stays pending'],['list','session:<id>:wait:<request_id>','The caller blocks here for its answer'],['string','session:<id>:result:<request_id>','Re-readable answer after a timeout'],['zset','<ns>scheduler:due','Job queue: each job id scored by when it is due'],['hash','<ns>scheduler:job:<id>','One record per job (status, payload, errors); idle sessions consolidated into memory'],['vector','<ns>llm_semantic_cache','Cached Chat-only answers matched by meaning'],['json','<ns>checkpoint · <ns>store','Session history and long-term facts, recalled each turn']]},
  {id:'core',name:'The Hoard',short:'Business data',r:[0,.22],speed:.11,color:C.core,
   role:'The gold itself. Every answer is worth what it brings back from here, read only through gated tools.',
   types:['json','vector','hash','json'],
@@ -190,7 +190,7 @@ showDetail(null);
 const cv=document.getElementById('c'),g=cv.getContext('2d'),box=document.getElementById('cv'),tip=document.getElementById('tip');
 let W=0,dpr=1;
 function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=box.clientWidth;cv.width=cv.height=Math.round(W*dpr);}
-const sizer=new ResizeObserver(size);sizer.observe(box);size();
+const sizer=new ResizeObserver(()=>{size();if(!playing)render();});sizer.observe(box);size();
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const items=[];R.forEach(r=>{const n=r.id==='core'?14:Math.round(26*(r.r[0]+r.r[1]));for(let i=0;i<n;i++)items.push({ring:r,t:r.types[i%r.types.length],a:rnd(0,6.283),f:rnd(.25,.75),s:rnd(.8,1.2)})});
 const sparks=Array.from({length:110},()=>({a:rnd(0,6.283),f:rnd(.05,.92),ph:rnd(0,6.283),sp:rnd(.6,2.2)}));
